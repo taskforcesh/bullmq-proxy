@@ -35,7 +35,10 @@
     "undici@>=7.0.0 <7.30.1": "^7.30.1",
     "undici@>=4.0.0 <6.29.1": "^6.29.1",
     "npm": "^11.21.2",
-    "handlebars": "^4.7.10"
+    "tar": "8.1.8",
+    "cross-spawn": "7.1.1",
+    "glob": "14.0.6",
+    "minimatch": "11.0.8"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.0.0",
