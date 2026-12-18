@@ -60,6 +60,11 @@ jobs:
       - run: QUEUE_PREFIX={b} bun test ./src/e2e-test.ts
 
   release-dry-run:
+    # Pull requests only: on a push to main semantic-release goes on to verify
+    # push access and plugin credentials, which release.yml already does with
+    # the right permissions.
+    if: github.event_name == 'pull_request'
+
     runs-on: ubuntu-latest
 
     name: Release dry run
