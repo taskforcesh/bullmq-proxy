@@ -11,6 +11,9 @@ jobs:
   run:
     name: Build and publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # to push the image to ghcr.io
     env:
       IMG_NAME: ghcr.io/taskforcesh/bullmq-proxy
     steps:
