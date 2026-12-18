@@ -58,3 +58,30 @@ jobs:
       - run: bun run tsc
       - run: QUEUE_PREFIX={b} bun test
       - run: QUEUE_PREFIX={b} bun test ./src/e2e-test.ts
+
+  release-dry-run:
+    runs-on: ubuntu-latest
+
+    name: Release dry run
+
+    # Loads semantic-release and every release plugin with the same Node
+    # version as release.yml, so an unsupported Node version or a release
+    # dependency that no longer loads fails here and not after the merge.
+    # On pull requests semantic-release stops after loading its plugins and
+    # never publishes.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v1
+      - run: bun install
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - name: semantic-release --dry-run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUSKY: 0
+        run: npx semantic-release --dry-run
