@@ -39,7 +39,8 @@
     "cross-spawn": "7.1.1",
     "glob": "14.0.6",
     "minimatch": "11.0.8",
-    "semver": "$semver"
+    "semver": "$semver",
+    "es-toolkit": "1.53.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.0.0",
